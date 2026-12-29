@@ -153,6 +153,11 @@ jobs:
           echo "changed=true" >> "$GITHUB_OUTPUT"
           echo "desired_version=$desired_version" >> "$GITHUB_OUTPUT"
 
+      - name: Check TypeScript types
+        run: |
+          set -euo pipefail
+          npm run typecheck
+
       - name: Run lint policy checks
         run: |
           set -euo pipefail
